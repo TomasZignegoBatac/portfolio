@@ -1,4 +1,4 @@
-import { Code2, Database, Terminal } from 'lucide-react'
+import { Code2, Container, Cpu, Database, ShieldCheck, Terminal } from 'lucide-react'
 import { FadeIn } from '@/components/ui/FadeIn'
 import { useLanguage } from '@/hooks/useLanguage'
 import { skillCategories, type SkillCategoryId } from '@/data/skills'
@@ -6,6 +6,9 @@ import { skillCategories, type SkillCategoryId } from '@/data/skills'
 const CATEGORY_ICONS: Record<SkillCategoryId, typeof Code2> = {
   languages: Code2,
   backend: Database,
+  devops: Container,
+  testing: ShieldCheck,
+  systems: Cpu,
   tools: Terminal,
 }
 
@@ -28,7 +31,7 @@ export function Skills() {
             return (
               <FadeIn
                 key={category.id}
-                delay={index * 100}
+                delay={(index % 3) * 100}
                 className="border-border rounded-2xl border p-6"
               >
                 <div className="flex items-center gap-2">

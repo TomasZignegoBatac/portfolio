@@ -5,3 +5,6 @@ export interface LocalizedText {
   es: string
   en: string
 }
+
+/** Nombres propios (tecnologías, servicios) van como string; el resto, traducido. */
+export type MaybeLocalized = string | LocalizedText

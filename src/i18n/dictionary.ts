@@ -27,6 +27,9 @@ export interface Dictionary {
     categories: {
       languages: string
       backend: string
+      devops: string
+      testing: string
+      systems: string
       tools: string
     }
   }
@@ -45,6 +48,14 @@ export interface Dictionary {
     demoTitle: string
     consoleDemoTitle: string
     diagramTitle: string
+    contributions: string
+    cases: string
+    lesson: string
+    stages: string
+    stagesToggle: string
+    stack: string
+    concepts: string
+    mine: string
   }
   experience: {
     eyebrow: string
@@ -107,7 +118,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       title: 'Quién soy',
       photoAlt: 'Foto de Tomás Zignego',
       paragraph1:
-        'Soy estudiante avanzado de Ingeniería en Sistemas de la Información en la UTN-FRBA, con experiencia desarrollando proyectos académicos de mediana complejidad: desde un sistema operativo en C hasta simulaciones funcionales en Haskell. Me interesan especialmente el desarrollo backend, el diseño de sistemas y escribir código que otras personas puedan entender y mantener.',
+        'Soy estudiante avanzado de Ingeniería en Sistemas de la Información en la UTN-FRBA, con experiencia desarrollando proyectos académicos de mediana complejidad en equipo: desde un sistema de microservicios con Spring Boot, mensajería y observabilidad hasta un simulador distribuido de sistema operativo en C. Me interesan especialmente el desarrollo backend, el diseño de sistemas y escribir código que otras personas puedan entender y mantener.',
       paragraph2:
         'Durante seis años fui voluntario de socorrismo, brindando primeros auxilios en eventos masivos y coordinando equipos en situaciones de emergencia. De ahí viene algo que también llevo a la programación: tomar decisiones con información incompleta, mantener la calma bajo presión y comunicar con claridad cuando más importa.',
       educationLabel: 'Formación',
@@ -121,6 +132,9 @@ export const dictionary: Record<Locale, Dictionary> = {
       categories: {
         languages: 'Lenguajes',
         backend: 'Backend & Datos',
+        devops: 'DevOps y observabilidad',
+        testing: 'Testing y calidad',
+        systems: 'Sistemas',
         tools: 'Herramientas',
       },
     },
@@ -139,6 +153,14 @@ export const dictionary: Record<Locale, Dictionary> = {
       demoTitle: 'Demo interactiva de la API',
       consoleDemoTitle: 'Demo interactiva de consola',
       diagramTitle: 'Diagrama de arquitectura',
+      contributions: 'Mi participación',
+      cases: 'Casos reales: bugs y lecciones',
+      lesson: 'Lección:',
+      stages: 'Lo que hice, por etapa',
+      stagesToggle: 'Ver el detalle por entrega',
+      stack: 'Stack',
+      concepts: 'Conceptos aplicados',
+      mine: 'Mi parte',
     },
     experience: {
       eyebrow: 'Experiencia',
@@ -200,7 +222,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       title: 'Who I am',
       photoAlt: 'Photo of Tomás Zignego',
       paragraph1:
-        "I'm an advanced Information Systems Engineering student at UTN-FRBA, with experience building mid-sized academic projects: from an operating system in C to functional simulations in Haskell. I'm particularly interested in backend development, system design, and writing code other people can actually understand and maintain.",
+        "I'm an advanced Information Systems Engineering student at UTN-FRBA, with experience building mid-sized academic projects as part of a team: from a Spring Boot microservices system with messaging and observability to a distributed operating system simulator in C. I'm particularly interested in backend development, system design, and writing code other people can actually understand and maintain.",
       paragraph2:
         "For six years I volunteered as a first-aid responder, providing care at large events and coordinating teams during emergencies. That experience shaped something I also bring to programming: making decisions with incomplete information, staying calm under pressure, and communicating clearly when it matters most.",
       educationLabel: 'Education',
@@ -214,6 +236,9 @@ export const dictionary: Record<Locale, Dictionary> = {
       categories: {
         languages: 'Languages',
         backend: 'Backend & Data',
+        devops: 'DevOps & Observability',
+        testing: 'Testing & Quality',
+        systems: 'Systems',
         tools: 'Tools',
       },
     },
@@ -232,6 +257,14 @@ export const dictionary: Record<Locale, Dictionary> = {
       demoTitle: 'Interactive API demo',
       consoleDemoTitle: 'Interactive console demo',
       diagramTitle: 'Architecture diagram',
+      contributions: 'What I did',
+      cases: 'Real cases: bugs and lessons',
+      lesson: 'Lesson:',
+      stages: 'What I did, stage by stage',
+      stagesToggle: 'Show the breakdown by delivery',
+      stack: 'Stack',
+      concepts: 'Applied concepts',
+      mine: 'My part',
     },
     experience: {
       eyebrow: 'Experience',

@@ -1,13 +1,17 @@
 import { useState } from 'react'
-import { Binary, Cpu, UtensilsCrossed } from 'lucide-react'
+import { Binary, Cpu, HeartHandshake, Network, UtensilsCrossed } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { FadeIn } from '@/components/ui/FadeIn'
 import { useLanguage } from '@/hooks/useLanguage'
+import { cn } from '@/lib/cn'
+import { localize } from '@/lib/localize'
 import { projects, type Project, type ProjectIcon } from '@/data/projects'
 import { ProjectModal } from './ProjectModal'
 
 const PROJECT_ICONS: Record<ProjectIcon, typeof Cpu> = {
+  donations: HeartHandshake,
   restaurant: UtensilsCrossed,
+  cluster: Network,
   os: Cpu,
   automata: Binary,
 }
@@ -33,13 +37,27 @@ export function Projects() {
               <FadeIn
                 key={project.id}
                 delay={(index % 2) * 100}
-                className="border-border flex flex-col overflow-hidden rounded-2xl border transition-shadow hover:shadow-md"
+                className={cn(
+                  'border-border flex flex-col overflow-hidden rounded-2xl border transition-shadow hover:shadow-md',
+                  project.featured && 'sm:col-span-2 sm:flex-row',
+                )}
               >
-                <div className="bg-accent/10 flex h-32 items-center justify-center">
-                  <Icon className="text-accent size-10" aria-hidden />
+                <div
+                  className={cn(
+                    'bg-accent/10 flex h-32 shrink-0 items-center justify-center',
+                    project.featured && 'sm:h-auto sm:w-56',
+                  )}
+                >
+                  <Icon
+                    className={cn('text-accent size-10', project.featured && 'sm:size-14')}
+                    aria-hidden
+                  />
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
+                  {project.context && (
+                    <p className="text-fg-muted mb-1.5 text-xs">{project.context[locale]}</p>
+                  )}
                   <h3 className="font-semibold">{project.title[locale]}</h3>
                   <p className="text-fg-muted mt-2 flex-1 text-sm leading-relaxed">
                     {project.description[locale]}
@@ -49,7 +67,7 @@ export function Projects() {
                     <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                       {project.metrics.map((metric) => (
                         <span key={metric.label[locale]} className="text-sm">
-                          <span className="font-semibold">{metric.value}</span>{' '}
+                          <span className="font-semibold">{localize(metric.value, locale)}</span>{' '}
                           <span className="text-fg-muted">{metric.label[locale]}</span>
                         </span>
                       ))}
